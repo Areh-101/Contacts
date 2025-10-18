@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contacts</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f5f6fa;
+                color: #2f3640;
+                text-align: center;
+                margin: 40px;
+            }
+            h1 {
+                color: #273c75;
+            }
+            table {
+                margin: 20px auto;
+                border-collapse: collapse;
+                width: 50%;
+            }
+            th, td {
+                border: 2px solid #718093;
+                padding: 10px 20px;
+            }
+            th {
+                background-color: #40739e;
+                color: white;
+            }
+            tr:nth-child(even) {
+                background-color: #dcdde1;
+            }
+            button {
+                background-color: #44bd32;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: #4cd137;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Contacts Database</h1>
+
+        <table>
+            <tr>
+                <th>Slot #</th>
+                <th>Name</th>
+            </tr>
+            <tr><td>0</td><td>Arnold</td></tr>
+            <tr><td>1</td><td>Sly</td></tr>
+            <tr><td>2</td><td>Dwayne</td></tr>
+            <tr><td>3</td><td>Vin</td></tr>
+            <tr><td>4</td><td>JCVD</td></tr>
+            <tr><td>5</td><td>Steven</td></tr>
+        </table>
+        <button onclick="searchContact()">Find Contact</button>
+
+        <script>
+            //Create the contact list array
+            const contacts=["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+            function searchContact() {
+                let continueSearch = true;
+
+                while (continueSearch) {
+                    // Ask user for a slot number 
+                    let slot = prompt("Enter a slot number (0-5):");
+
+                    if (slot === null) {
+                        alert("Search canceled.");
+                        break;
+                    }
+                    slot = Number(slot);
+
+                    if (slot >= 0 && slot <contacts.length) {
+                        alert(`You selected $contacts[slot]}.`);
+                    } else{
+                        alert("That slot number does not exist. Try again!");
+                    }
+                    // Ask if they want to search again
+                    continueSearch = confirm("Would you like to search for another name?");
+                }
+            }
+        </script>
+    </body>
+</html>
